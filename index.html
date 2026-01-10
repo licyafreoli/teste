@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lícya Freoli - Desenvolvedora & Designer</title>
+  <meta name="description" content="Portfolio de Lícya Freoli - Desenvolvedora Full Stack e Designer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            background: '#0a0a0f',
+            foreground: '#ffffff',
+            card: '#111118',
+            border: '#1e1e2e',
+            primary: '#06b6d4',
+            muted: '#71717a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { cursor: none; }
+    html { scroll-behavior: smooth; }
+    body { 
+      background: #0a0a0f; 
+      color: #ffffff; 
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    /* Cursor com efeito de luz */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #06b6d4;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #06b6d4;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 99998;
+      transition: all 0.15s ease-out;
+    }
+    .cursor-ring.hover {
+      transform: scale(1.5);
+      background: rgba(6, 182, 212, 0.1);
+      border-color: #22d3ee;
+    }
+    .cursor-glow {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+    }
+    
+    /* Animações */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .glow-blue {
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .bg-gradient-blue {
+      background: linear-gradient(180deg, rgba(6, 182, 212, 0.03) 0%, transparent 50%);
+    }
+    
+    .skill-bar {
+      transition: width 1.5s ease-out;
+    }
+    
+    .card-hover:hover {
+      border-color: rgba(6, 182, 212, 0.5);
+      transform: translateY(-5px);
+    }
+    
+    .project-card img {
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover img {
+      transform: scale(1.1);
+    }
+    
+    .nav-blur {
+      background: rgba(10, 10, 15, 0.9);
+      backdrop-filter: blur(20px);
+    }
+    
+    /* Language Dropdown */
+    .lang-dropdown {
+      position: relative;
+    }
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #111118;
+      border: 1px solid #1e1e2e;
+      border-radius: 8px;
+      padding: 8px 0;
+      min-width: 150px;
+      z-index: 100;
+    }
+    .lang-dropdown:hover .lang-menu,
+    .lang-menu.show {
+      display: block;
+    }
+    .lang-option {
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lang-option:hover {
+      background: rgba(6, 182, 212, 0.1);
+    }
+    .lang-option.active {
+      color: #06b6d4;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse-glow {
+      animation: pulse-glow 2s infinite;
+    }
+  </style>
+</head>
+<body class="dark">
+  <!-- Cursor Elements -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-border">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="text-2xl font-bold gradient-text hover-target">
+        <!-- EDITE: Seu nome -->
+        Lícya Freoli
+      </a>
+      
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#" class="nav-link text-muted hover:text-primary transition-colors hover-target" data-i18n="nav.home">Início</a>
+        <a href="#sobre" class="nav-link text-muted hover:text-primary transition-colors hover-target" data-i18n="nav.about">Sobre</a>
+        <a href="#habilidades" class="nav-link text-muted hover:text-primary transition-colors hover-target" data-i18n="nav.skills">Habilidades</a>
+        <a href="#projetos" class="nav-link text-muted hover:text-primary transition-colors hover-target" data-i18n="nav.projects">Projetos</a>
+        <a href="#design" class="nav-link text-muted hover:text-primary transition-colors hover-target" data-i18n="nav.design">Design</a>
+        <a href="#contato" class="nav-link text-muted hover:text-primary transition-colors hover-target" data-i18n="nav.contact">Contato</a>
+        
+        <!-- Language Selector -->
+        <div class="lang-dropdown">
+          <button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-card border border-border hover:border-primary/50 transition-all hover-target" id="langBtn">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+            </svg>
+            <span id="currentLang">PT</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="lang-menu" id="langMenu">
+            <div class="lang-option active" data-lang="pt">🇧🇷 Português</div>
+            <div class="lang-option" data-lang="en">🇺🇸 English</div>
+            <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+            <div class="lang-option" data-lang="fr">🇫🇷 Français</div>
+            <div class="lang-option" data-lang="it">🇮🇹 Italiano</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden p-2 hover-target" id="mobileMenuBtn">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="md:hidden hidden bg-card border-t border-border" id="mobileMenu">
+      <div class="px-4 py-4 flex flex-col gap-4">
+        <a href="#" class="text-muted hover:text-primary transition-colors" data-i18n="nav.home">Início</a>
+        <a href="#sobre" class="text-muted hover:text-primary transition-colors" data-i18n="nav.about">Sobre</a>
+        <a href="#habilidades" class="text-muted hover:text-primary transition-colors" data-i18n="nav.skills">Habilidades</a>
+        <a href="#projetos" class="text-muted hover:text-primary transition-colors" data-i18n="nav.projects">Projetos</a>
+        <a href="#design" class="text-muted hover:text-primary transition-colors" data-i18n="nav.design">Design</a>
+        <a href="#contato" class="text-muted hover:text-primary transition-colors" data-i18n="nav.contact">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center pt-20 bg-gradient-blue fade-in">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="mb-6 inline-block">
+        <span class="px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-cyan-400 text-sm font-medium" data-i18n="hero.badge">
+          Desenvolvedora & Designer
+        </span>
+      </div>
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6">
+        <span data-i18n="hero.greeting">Olá, eu sou</span>
+        <!-- EDITE: Seu nome -->
+        <span class="block gradient-text">Lícya Freoli</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-muted mb-12 max-w-2xl mx-auto" data-i18n="hero.description">
+        Transformo ideias em experiências digitais incríveis. Especializada em desenvolvimento web e design criativo.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+        <a href="#projetos" class="px-8 py-4 bg-primary text-background font-semibold rounded-lg glow-blue hover:bg-cyan-400 transition-all hover-target" data-i18n="hero.cta.projects">
+          Ver Projetos
+        </a>
+        <a href="#contato" class="px-8 py-4 border border-border rounded-lg hover:border-primary hover:text-primary transition-all hover-target" data-i18n="hero.cta.contact">
+          Entre em Contato
+        </a>
+      </div>
+      <div class="flex items-center justify-center gap-6">
+        <!-- EDITE: Seus links de redes sociais -->
+        <a href="https://github.com/licyafreoli" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-primary transition-colors hover-target">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/licyafreoli" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-primary transition-colors hover-target">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+        <a href="https://instagram.com/licyafreoli" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-primary transition-colors hover-target">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="sobre" class="py-24 md:py-32 bg-gradient-blue fade-in">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-6xl mx-auto text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">
+          <span data-i18n="about.title">Sobre</span> <span class="text-primary" data-i18n="about.titleHighlight">Mim</span>
+        </h2>
+        <p class="text-xl text-muted max-w-3xl mx-auto" data-i18n="about.description">
+          Sou uma desenvolvedora e designer apaixonada por criar experiências digitais únicas. Com experiência em desenvolvimento web e design gráfico, transformo conceitos em realidade.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div class="p-6 bg-card border border-border rounded-xl card-hover transition-all duration-300">
+          <h3 class="text-xl font-semibold mb-2" data-i18n="about.card1.title">Desenvolvimento</h3>
+          <p class="text-muted text-sm" data-i18n="about.card1.desc">Código limpo e eficiente com as melhores práticas</p>
+        </div>
+        <div class="p-6 bg-card border border-border rounded-xl card-hover transition-all duration-300">
+          <h3 class="text-xl font-semibold mb-2" data-i18n="about.card2.title">Design</h3>
+          <p class="text-muted text-sm" data-i18n="about.card2.desc">Interfaces bonitas e funcionais que encantam</p>
+        </div>
+        <div class="p-6 bg-card border border-border rounded-xl card-hover transition-all duration-300">
+          <h3 class="text-xl font-semibold mb-2" data-i18n="about.card3.title">Performance</h3>
+          <p class="text-muted text-sm" data-i18n="about.card3.desc">Sites rápidos e otimizados para SEO</p>
+        </div>
+        <div class="p-6 bg-card border border-border rounded-xl card-hover transition-all duration-300">
+          <h3 class="text-xl font-semibold mb-2" data-i18n="about.card4.title">Colaboração</h3>
+          <p class="text-muted text-sm" data-i18n="about.card4.desc">Trabalho em equipe e comunicação clara</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="habilidades" class="py-24 md:py-32 bg-gradient-blue fade-in">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-6">
+            <span data-i18n="skills.title">Minhas</span> <span class="text-primary" data-i18n="skills.titleHighlight">Habilidades</span>
+          </h2>
+          <p class="text-xl text-muted" data-i18n="skills.description">Tecnologias e ferramentas que domino</p>
+        </div>
+        <div class="flex justify-center gap-4 mb-12">
+          <button class="skill-tab px-6 py-3 rounded-lg font-medium transition-all bg-primary text-background glow-blue hover-target" data-tab="development" data-i18n="skills.tab.dev">
+            Desenvolvimento
+          </button>
+          <button class="skill-tab px-6 py-3 rounded-lg font-medium transition-all bg-card text-muted hover:text-foreground hover-target" data-tab="design" data-i18n="skills.tab.design">
+            Design
+          </button>
+        </div>
+        <div class="p-8 bg-card border border-border rounded-xl">
+          <!-- Development Skills -->
+          <div id="skills-development" class="space-y-6">
+            <!-- EDITE: Suas habilidades de desenvolvimento (name e level de 0-100) -->
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">React / Next.js</span>
+                <span class="text-sm text-muted">95%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="95%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">TypeScript</span>
+                <span class="text-sm text-muted">90%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="90%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Node.js</span>
+                <span class="text-sm text-muted">85%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="85%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Tailwind CSS</span>
+                <span class="text-sm text-muted">95%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="95%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">PostgreSQL</span>
+                <span class="text-sm text-muted">80%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="80%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Git / GitHub</span>
+                <span class="text-sm text-muted">90%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="90%"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Design Skills -->
+          <div id="skills-design" class="space-y-6 hidden">
+            <!-- EDITE: Suas habilidades de design (name e level de 0-100) -->
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Figma</span>
+                <span class="text-sm text-muted">95%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="95%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Adobe Photoshop</span>
+                <span class="text-sm text-muted">90%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="90%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Adobe Illustrator</span>
+                <span class="text-sm text-muted">85%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="85%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Identidade Visual</span>
+                <span class="text-sm text-muted">90%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="90%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">Social Media</span>
+                <span class="text-sm text-muted">95%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="95%"></div>
+              </div>
+            </div>
+            <div class="skill-item space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-medium">UI/UX Design</span>
+                <span class="text-sm text-muted">88%</span>
+              </div>
+              <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="skill-bar h-full bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full" style="width: 0%" data-width="88%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projetos" class="py-24 md:py-32 bg-gradient-blue fade-in">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-6">
+            <span data-i18n="projects.title">Meus</span> <span class="text-primary" data-i18n="projects.titleHighlight">Projetos</span>
+          </h2>
+          <p class="text-xl text-muted" data-i18n="projects.description">Trabalhos de desenvolvimento que realizei</p>
+        </div>
+        <div class="flex justify-center gap-4 mb-12 flex-wrap">
+          <button class="filter-btn px-6 py-2 rounded-lg font-medium transition-all bg-primary text-background hover-target" data-filter="all" data-i18n="projects.filter.all">Todos</button>
+          <button class="filter-btn px-6 py-2 rounded-lg font-medium transition-all bg-card text-muted hover:text-foreground hover-target" data-filter="web">Web</button>
+          <button class="filter-btn px-6 py-2 rounded-lg font-medium transition-all bg-card text-muted hover:text-foreground hover-target" data-filter="mobile">Mobile</button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8" id="projectsGrid">
+          <!-- EDITE: Seus projetos de desenvolvimento -->
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300" data-category="web">
+            <div class="relative overflow-hidden">
+              <img src="https://placehold.co/600x400/0a0a0f/06b6d4?text=E-Commerce" alt="E-Commerce Platform" class="w-full h-64 object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6 gap-4">
+                <a href="https://github.com/licyafreoli/ecommerce" target="_blank" class="px-4 py-2 bg-zinc-700 text-white rounded-lg text-sm hover:bg-zinc-600 transition-colors hover-target" data-i18n="projects.btn.code">Código</a>
+                <a href="https://ecommerce-demo.com" target="_blank" class="px-4 py-2 bg-primary text-background rounded-lg text-sm hover:bg-cyan-400 transition-colors hover-target">Demo</a>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold mb-2">E-Commerce Platform</h3>
+              <p class="text-muted mb-4">Plataforma completa de e-commerce com pagamentos integrados</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Next.js</span>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">TypeScript</span>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Stripe</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300" data-category="web">
+            <div class="relative overflow-hidden">
+              <img src="https://placehold.co/600x400/0a0a0f/06b6d4?text=Dashboard" alt="Analytics Dashboard" class="w-full h-64 object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6 gap-4">
+                <a href="https://github.com/licyafreoli/dashboard" target="_blank" class="px-4 py-2 bg-zinc-700 text-white rounded-lg text-sm hover:bg-zinc-600 transition-colors hover-target" data-i18n="projects.btn.code">Código</a>
+                <a href="https://dashboard-demo.com" target="_blank" class="px-4 py-2 bg-primary text-background rounded-lg text-sm hover:bg-cyan-400 transition-colors hover-target">Demo</a>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold mb-2">Analytics Dashboard</h3>
+              <p class="text-muted mb-4">Dashboard de análise de dados em tempo real</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">React</span>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">D3.js</span>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Node.js</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300" data-category="mobile">
+            <div class="relative overflow-hidden">
+              <img src="https://placehold.co/600x400/0a0a0f/06b6d4?text=Fitness+App" alt="Fitness Mobile App" class="w-full h-64 object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6 gap-4">
+                <a href="https://github.com/licyafreoli/fitness-app" target="_blank" class="px-4 py-2 bg-zinc-700 text-white rounded-lg text-sm hover:bg-zinc-600 transition-colors hover-target" data-i18n="projects.btn.code">Código</a>
+                <a href="https://fitness-demo.com" target="_blank" class="px-4 py-2 bg-primary text-background rounded-lg text-sm hover:bg-cyan-400 transition-colors hover-target">Demo</a>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold mb-2">Fitness Mobile App</h3>
+              <p class="text-muted mb-4">Aplicativo mobile para acompanhamento de treinos</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">React Native</span>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Firebase</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300" data-category="web">
+            <div class="relative overflow-hidden">
+              <img src="https://placehold.co/600x400/0a0a0f/06b6d4?text=SaaS+Landing" alt="SaaS Landing Page" class="w-full h-64 object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6 gap-4">
+                <a href="https://github.com/licyafreoli/saas-landing" target="_blank" class="px-4 py-2 bg-zinc-700 text-white rounded-lg text-sm hover:bg-zinc-600 transition-colors hover-target" data-i18n="projects.btn.code">Código</a>
+                <a href="https://saas-demo.com" target="_blank" class="px-4 py-2 bg-primary text-background rounded-lg text-sm hover:bg-cyan-400 transition-colors hover-target">Demo</a>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-2xl font-semibold mb-2">SaaS Landing Page</h3>
+              <p class="text-muted mb-4">Landing page moderna para produto SaaS</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Next.js</span>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Tailwind</span>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Framer Motion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Section -->
+  <section id="design" class="py-24 md:py-32 bg-gradient-blue fade-in">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-6">
+            <span data-i18n="design.title">Trabalhos de</span> <span class="text-primary">Design</span>
+          </h2>
+          <p class="text-xl text-muted" data-i18n="design.description">Projetos criativos de identidade visual e social media</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- EDITE: Seus projetos de design -->
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300 group">
+            <div class="relative overflow-hidden aspect-square">
+              <img src="https://placehold.co/400x400/0a0a0f/06b6d4?text=Branding" alt="Identidade Visual - Tech Startup" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <span class="text-sm font-medium text-primary">Identidade Visual</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">Identidade Visual - Tech Startup</h3>
+              <p class="text-muted text-sm">Branding completo incluindo logo, paleta de cores e guia de estilo</p>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300 group">
+            <div class="relative overflow-hidden aspect-square">
+              <img src="https://placehold.co/400x400/0a0a0f/06b6d4?text=Social+Media" alt="Social Media - Marca de Moda" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <span class="text-sm font-medium text-primary">Social Media</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">Social Media - Marca de Moda</h3>
+              <p class="text-muted text-sm">Criação de conteúdo visual para Instagram e Facebook</p>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300 group">
+            <div class="relative overflow-hidden aspect-square">
+              <img src="https://placehold.co/400x400/0a0a0f/06b6d4?text=Restaurant" alt="Identidade Visual - Restaurante" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <span class="text-sm font-medium text-primary">Identidade Visual</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">Identidade Visual - Restaurante</h3>
+              <p class="text-muted text-sm">Logo, cardápio e materiais de marketing</p>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300 group">
+            <div class="relative overflow-hidden aspect-square">
+              <img src="https://placehold.co/400x400/0a0a0f/06b6d4?text=Fitness" alt="Social Media - Marca Fitness" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <span class="text-sm font-medium text-primary">Social Media</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">Social Media - Marca Fitness</h3>
+              <p class="text-muted text-sm">Posts, stories e templates para redes sociais</p>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300 group">
+            <div class="relative overflow-hidden aspect-square">
+              <img src="https://placehold.co/400x400/0a0a0f/06b6d4?text=Agency" alt="Branding - Agência Digital" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <span class="text-sm font-medium text-primary">Identidade Visual</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">Branding - Agência Digital</h3>
+              <p class="text-muted text-sm">Identidade visual completa e material institucional</p>
+            </div>
+          </div>
+          
+          <div class="project-card overflow-hidden bg-card border border-border rounded-xl card-hover transition-all duration-300 group">
+            <div class="relative overflow-hidden aspect-square">
+              <img src="https://placehold.co/400x400/0a0a0f/06b6d4?text=E-commerce" alt="Social Media - E-commerce" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                <span class="text-sm font-medium text-primary">Social Media</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">Social Media - E-commerce</h3>
+              <p class="text-muted text-sm">Campanhas visuais para lançamentos de produtos</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contato" class="py-24 md:py-32 bg-gradient-blue fade-in">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-6">
+            <span data-i18n="contact.title">Entre em</span> <span class="text-primary" data-i18n="contact.titleHighlight">Contato</span>
+          </h2>
+          <p class="text-xl text-muted" data-i18n="contact.description">Vamos trabalhar juntos no seu próximo projeto</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-12">
+          <div>
+            <h3 class="text-2xl font-semibold mb-6" data-i18n="contact.info.title">Informações de Contato</h3>
+            <div class="space-y-6 mb-8">
+              <!-- EDITE: Suas informações de contato -->
+              <a href="mailto:licya@email.com" class="flex items-start gap-4 p-4 rounded-lg bg-card border border-border hover:border-primary/50 transition-all group hover-target">
+                <div>
+                  <p class="text-sm text-muted mb-1">Email</p>
+                  <p class="font-medium">licya@email.com</p>
+                </div>
+              </a>
+              <a href="tel:+5511999999999" class="flex items-start gap-4 p-4 rounded-lg bg-card border border-border hover:border-primary/50 transition-all group hover-target">
+                <div>
+                  <p class="text-sm text-muted mb-1" data-i18n="contact.info.phone">Telefone</p>
+                  <p class="font-medium">+55 (11) 99999-9999</p>
+                </div>
+              </a>
+              <div class="flex items-start gap-4 p-4 rounded-lg bg-card border border-border">
+                <div>
+                  <p class="text-sm text-muted mb-1" data-i18n="contact.info.location">Localização</p>
+                  <p class="font-medium">São Paulo, Brazil</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 bg-gradient-to-br from-cyan-500/10 to-blue-600/10 border border-primary/20 rounded-xl">
+              <h4 class="text-xl font-semibold mb-3" data-i18n="contact.available.title">Disponível para Projetos</h4>
+              <p class="text-muted mb-4" data-i18n="contact.available.desc">Estou aberta a novas oportunidades e projetos interessantes.</p>
+              <div class="flex gap-2 items-center">
+                <div class="h-3 w-3 bg-green-500 rounded-full animate-pulse-glow"></div>
+                <span class="text-sm text-green-500 font-medium" data-i18n="contact.available.status">Disponível agora</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-8 bg-card border border-border rounded-xl">
+            <form id="contactForm" class="space-y-6">
+              <div>
+                <label for="name" class="block text-sm font-medium mb-2" data-i18n="contact.form.name">Nome</label>
+                <input type="text" id="name" name="name" placeholder="Seu nome" required class="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-primary transition-colors">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required class="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-primary transition-colors">
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium mb-2" data-i18n="contact.form.message">Mensagem</label>
+                <textarea id="message" name="message" rows="6" placeholder="Sua mensagem..." required class="w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full px-8 py-4 bg-primary text-background font-semibold rounded-lg glow-blue hover:bg-cyan-400 transition-all hover-target" data-i18n="contact.form.submit">
+                Enviar Mensagem
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-border">
+    <div class="max-w-7xl mx-auto px-4 text-center text-muted">
+      <!-- EDITE: Seu nome no footer -->
+      <p>© 2025 Lícya Freoli. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+      <p class="mt-2 text-sm" data-i18n="footer.madeWith">Feito com HTML e Tailwind CSS</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===========================================
+    // TRANSLATIONS - Edite os textos em cada idioma
+    // ===========================================
+    const translations = {
+      pt: {
+        'nav.home': 'Início',
+        'nav.about': 'Sobre',
+        'nav.skills': 'Habilidades',
+        'nav.projects': 'Projetos',
+        'nav.design': 'Design',
+        'nav.contact': 'Contato',
+        'hero.badge': 'Desenvolvedora & Designer',
+        'hero.greeting': 'Olá, eu sou',
+        'hero.description': 'Transformo ideias em experiências digitais incríveis. Especializada em desenvolvimento web e design criativo.',
+        'hero.cta.projects': 'Ver Projetos',
+        'hero.cta.contact': 'Entre em Contato',
+        'about.title': 'Sobre',
+        'about.titleHighlight': 'Mim',
+        'about.description': 'Sou uma desenvolvedora e designer apaixonada por criar experiências digitais únicas. Com experiência em desenvolvimento web e design gráfico, transformo conceitos em realidade.',
+        'about.card1.title': 'Desenvolvimento',
+        'about.card1.desc': 'Código limpo e eficiente com as melhores práticas',
+        'about.card2.title': 'Design',
+        'about.card2.desc': 'Interfaces bonitas e funcionais que encantam',
+        'about.card3.title': 'Performance',
+        'about.card3.desc': 'Sites rápidos e otimizados para SEO',
+        'about.card4.title': 'Colaboração',
+        'about.card4.desc': 'Trabalho em equipe e comunicação clara',
+        'skills.title': 'Minhas',
+        'skills.titleHighlight': 'Habilidades',
+        'skills.description': 'Tecnologias e ferramentas que domino',
+        'skills.tab.dev': 'Desenvolvimento',
+        'skills.tab.design': 'Design',
+        'projects.title': 'Meus',
+        'projects.titleHighlight': 'Projetos',
+        'projects.description': 'Trabalhos de desenvolvimento que realizei',
+        'projects.filter.all': 'Todos',
+        'projects.btn.code': 'Código',
+        'design.title': 'Trabalhos de',
+        'design.description': 'Projetos criativos de identidade visual e social media',
+        'contact.title': 'Entre em',
+        'contact.titleHighlight': 'Contato',
+        'contact.description': 'Vamos trabalhar juntos no seu próximo projeto',
+        'contact.info.title': 'Informações de Contato',
+        'contact.info.phone': 'Telefone',
+        'contact.info.location': 'Localização',
+        'contact.available.title': 'Disponível para Projetos',
+        'contact.available.desc': 'Estou aberta a novas oportunidades e projetos interessantes.',
+        'contact.available.status': 'Disponível agora',
+        'contact.form.name': 'Nome',
+        'contact.form.message': 'Mensagem',
+        'contact.form.submit': 'Enviar Mensagem',
+        'footer.rights': 'Todos os direitos reservados.',
+        'footer.madeWith': 'Feito com HTML e Tailwind CSS'
+      },
+      en: {
+        'nav.home': 'Home',
+        'nav.about': 'About',
+        'nav.skills': 'Skills',
+        'nav.projects': 'Projects',
+        'nav.design': 'Design',
+        'nav.contact': 'Contact',
+        'hero.badge': 'Developer & Designer',
+        'hero.greeting': 'Hi, I\'m',
+        'hero.description': 'I transform ideas into incredible digital experiences. Specialized in web development and creative design.',
+        'hero.cta.projects': 'View Projects',
+        'hero.cta.contact': 'Get in Touch',
+        'about.title': 'About',
+        'about.titleHighlight': 'Me',
+        'about.description': 'I\'m a developer and designer passionate about creating unique digital experiences. With experience in web development and graphic design, I turn concepts into reality.',
+        'about.card1.title': 'Development',
+        'about.card1.desc': 'Clean and efficient code with best practices',
+        'about.card2.title': 'Design',
+        'about.card2.desc': 'Beautiful and functional interfaces that delight',
+        'about.card3.title': 'Performance',
+        'about.card3.desc': 'Fast websites optimized for SEO',
+        'about.card4.title': 'Collaboration',
+        'about.card4.desc': 'Teamwork and clear communication',
+        'skills.title': 'My',
+        'skills.titleHighlight': 'Skills',
+        'skills.description': 'Technologies and tools I master',
+        'skills.tab.dev': 'Development',
+        'skills.tab.design': 'Design',
+        'projects.title': 'My',
+        'projects.titleHighlight': 'Projects',
+        'projects.description': 'Development work I\'ve done',
+        'projects.filter.all': 'All',
+        'projects.btn.code': 'Code',
+        'design.title': 'Design',
+        'design.description': 'Creative visual identity and social media projects',
+        'contact.title': 'Get in',
+        'contact.titleHighlight': 'Touch',
+        'contact.description': 'Let\'s work together on your next project',
+        'contact.info.title': 'Contact Information',
+        'contact.info.phone': 'Phone',
+        'contact.info.location': 'Location',
+        'contact.available.title': 'Available for Projects',
+        'contact.available.desc': 'I\'m open to new opportunities and interesting projects.',
+        'contact.available.status': 'Available now',
+        'contact.form.name': 'Name',
+        'contact.form.message': 'Message',
+        'contact.form.submit': 'Send Message',
+        'footer.rights': 'All rights reserved.',
+        'footer.madeWith': 'Made with HTML and Tailwind CSS'
+      },
+      es: {
+        'nav.home': 'Inicio',
+        'nav.about': 'Sobre',
+        'nav.skills': 'Habilidades',
+        'nav.projects': 'Proyectos',
+        'nav.design': 'Diseño',
+        'nav.contact': 'Contacto',
+        'hero.badge': 'Desarrolladora y Diseñadora',
+        'hero.greeting': 'Hola, soy',
+        'hero.description': 'Transformo ideas en experiencias digitales increíbles. Especializada en desarrollo web y diseño creativo.',
+        'hero.cta.projects': 'Ver Proyectos',
+        'hero.cta.contact': 'Contáctame',
+        'about.title': 'Sobre',
+        'about.titleHighlight': 'Mí',
+        'about.description': 'Soy una desarrolladora y diseñadora apasionada por crear experiencias digitales únicas. Con experiencia en desarrollo web y diseño gráfico, transformo conceptos en realidad.',
+        'about.card1.title': 'Desarrollo',
+        'about.card1.desc': 'Código limpio y eficiente con las mejores prácticas',
+        'about.card2.title': 'Diseño',
+        'about.card2.desc': 'Interfaces bonitas y funcionales que encantan',
+        'about.card3.title': 'Rendimiento',
+        'about.card3.desc': 'Sitios rápidos y optimizados para SEO',
+        'about.card4.title': 'Colaboración',
+        'about.card4.desc': 'Trabajo en equipo y comunicación clara',
+        'skills.title': 'Mis',
+        'skills.titleHighlight': 'Habilidades',
+        'skills.description': 'Tecnologías y herramientas que domino',
+        'skills.tab.dev': 'Desarrollo',
+        'skills.tab.design': 'Diseño',
+        'projects.title': 'Mis',
+        'projects.titleHighlight': 'Proyectos',
+        'projects.description': 'Trabajos de desarrollo que realicé',
+        'projects.filter.all': 'Todos',
+        'projects.btn.code': 'Código',
+        'design.title': 'Trabajos de',
+        'design.description': 'Proyectos creativos de identidad visual y redes sociales',
+        'contact.title': 'Ponte en',
+        'contact.titleHighlight': 'Contacto',
+        'contact.description': 'Trabajemos juntos en tu próximo proyecto',
+        'contact.info.title': 'Información de Contacto',
+        'contact.info.phone': 'Teléfono',
+        'contact.info.location': 'Ubicación',
+        'contact.available.title': 'Disponible para Proyectos',
+        'contact.available.desc': 'Estoy abierta a nuevas oportunidades y proyectos interesantes.',
+        'contact.available.status': 'Disponible ahora',
+        'contact.form.name': 'Nombre',
+        'contact.form.message': 'Mensaje',
+        'contact.form.submit': 'Enviar Mensaje',
+        'footer.rights': 'Todos los derechos reservados.',
+        'footer.madeWith': 'Hecho con HTML y Tailwind CSS'
+      },
+      fr: {
+        'nav.home': 'Accueil',
+        'nav.about': 'À propos',
+        'nav.skills': 'Compétences',
+        'nav.projects': 'Projets',
+        'nav.design': 'Design',
+        'nav.contact': 'Contact',
+        'hero.badge': 'Développeuse & Designer',
+        'hero.greeting': 'Bonjour, je suis',
+        'hero.description': 'Je transforme les idées en expériences numériques incroyables. Spécialisée en développement web et design créatif.',
+        'hero.cta.projects': 'Voir Projets',
+        'hero.cta.contact': 'Me Contacter',
+        'about.title': 'À propos de',
+        'about.titleHighlight': 'Moi',
+        'about.description': 'Je suis une développeuse et designer passionnée par la création d\'expériences numériques uniques. Avec une expérience en développement web et design graphique, je transforme les concepts en réalité.',
+        'about.card1.title': 'Développement',
+        'about.card1.desc': 'Code propre et efficace avec les meilleures pratiques',
+        'about.card2.title': 'Design',
+        'about.card2.desc': 'Interfaces belles et fonctionnelles qui enchantent',
+        'about.card3.title': 'Performance',
+        'about.card3.desc': 'Sites rapides et optimisés pour le SEO',
+        'about.card4.title': 'Collaboration',
+        'about.card4.desc': 'Travail d\'équipe et communication claire',
+        'skills.title': 'Mes',
+        'skills.titleHighlight': 'Compétences',
+        'skills.description': 'Technologies et outils que je maîtrise',
+        'skills.tab.dev': 'Développement',
+        'skills.tab.design': 'Design',
+        'projects.title': 'Mes',
+        'projects.titleHighlight': 'Projets',
+        'projects.description': 'Travaux de développement que j\'ai réalisés',
+        'projects.filter.all': 'Tous',
+        'projects.btn.code': 'Code',
+        'design.title': 'Travaux de',
+        'design.description': 'Projets créatifs d\'identité visuelle et médias sociaux',
+        'contact.title': 'Entrer en',
+        'contact.titleHighlight': 'Contact',
+        'contact.description': 'Travaillons ensemble sur votre prochain projet',
+        'contact.info.title': 'Informations de Contact',
+        'contact.info.phone': 'Téléphone',
+        'contact.info.location': 'Localisation',
+        'contact.available.title': 'Disponible pour Projets',
+        'contact.available.desc': 'Je suis ouverte aux nouvelles opportunités et projets intéressants.',
+        'contact.available.status': 'Disponible maintenant',
+        'contact.form.name': 'Nom',
+        'contact.form.message': 'Message',
+        'contact.form.submit': 'Envoyer Message',
+        'footer.rights': 'Tous droits réservés.',
+        'footer.madeWith': 'Fait avec HTML et Tailwind CSS'
+      },
+      it: {
+        'nav.home': 'Home',
+        'nav.about': 'Chi sono',
+        'nav.skills': 'Competenze',
+        'nav.projects': 'Progetti',
+        'nav.design': 'Design',
+        'nav.contact': 'Contatti',
+        'hero.badge': 'Sviluppatrice & Designer',
+        'hero.greeting': 'Ciao, sono',
+        'hero.description': 'Trasformo le idee in esperienze digitali incredibili. Specializzata in sviluppo web e design creativo.',
+        'hero.cta.projects': 'Vedi Progetti',
+        'hero.cta.contact': 'Contattami',
+        'about.title': 'Chi',
+        'about.titleHighlight': 'Sono',
+        'about.description': 'Sono una sviluppatrice e designer appassionata di creare esperienze digitali uniche. Con esperienza nello sviluppo web e nel design grafico, trasformo i concetti in realtà.',
+        'about.card1.title': 'Sviluppo',
+        'about.card1.desc': 'Codice pulito ed efficiente con le migliori pratiche',
+        'about.card2.title': 'Design',
+        'about.card2.desc': 'Interfacce belle e funzionali che incantano',
+        'about.card3.title': 'Performance',
+        'about.card3.desc': 'Siti veloci e ottimizzati per SEO',
+        'about.card4.title': 'Collaborazione',
+        'about.card4.desc': 'Lavoro di squadra e comunicazione chiara',
+        'skills.title': 'Le mie',
+        'skills.titleHighlight': 'Competenze',
+        'skills.description': 'Tecnologie e strumenti che padroneggio',
+        'skills.tab.dev': 'Sviluppo',
+        'skills.tab.design': 'Design',
+        'projects.title': 'I miei',
+        'projects.titleHighlight': 'Progetti',
+        'projects.description': 'Lavori di sviluppo che ho realizzato',
+        'projects.filter.all': 'Tutti',
+        'projects.btn.code': 'Codice',
+        'design.title': 'Lavori di',
+        'design.description': 'Progetti creativi di identità visiva e social media',
+        'contact.title': 'Mettiti in',
+        'contact.titleHighlight': 'Contatto',
+        'contact.description': 'Lavoriamo insieme al tuo prossimo progetto',
+        'contact.info.title': 'Informazioni di Contatto',
+        'contact.info.phone': 'Telefono',
+        'contact.info.location': 'Posizione',
+        'contact.available.title': 'Disponibile per Progetti',
+        'contact.available.desc': 'Sono aperta a nuove opportunità e progetti interessanti.',
+        'contact.available.status': 'Disponibile ora',
+        'contact.form.name': 'Nome',
+        'contact.form.message': 'Messaggio',
+        'contact.form.submit': 'Invia Messaggio',
+        'footer.rights': 'Tutti i diritti riservati.',
+        'footer.madeWith': 'Fatto con HTML e Tailwind CSS'
+      }
+    };
+
+    let currentLang = 'pt';
+
+    // ===========================================
+    // CURSOR COM EFEITO DE LUZ
+    // ===========================================
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const cursorGlow = document.getElementById('cursorGlow');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      // Dot segue instantaneamente
+      cursorDot.style.left = mouseX - 4 + 'px';
+      cursorDot.style.top = mouseY - 4 + 'px';
+      
+      // Glow segue instantaneamente
+      cursorGlow.style.left = mouseX + 'px';
+      cursorGlow.style.top = mouseY + 'px';
+    });
+
+    // Ring com animação suave
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      cursorRing.style.left = ringX - 20 + 'px';
+      cursorRing.style.top = ringY - 20 + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Hover effects
+    document.querySelectorAll('.hover-target, a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+    });
+
+    // ===========================================
+    // LANGUAGE SWITCHER
+    // ===========================================
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const currentLangSpan = document.getElementById('currentLang');
+
+    langBtn.addEventListener('click', () => {
+      langMenu.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.lang-option').forEach(option => {
+      option.addEventListener('click', () => {
+        const lang = option.dataset.lang;
+        setLanguage(lang);
+        langMenu.classList.remove('show');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langBtn.contains(e.target) && !langMenu.contains(e.target)) {
+        langMenu.classList.remove('show');
+      }
+    });
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      currentLangSpan.textContent = lang.toUpperCase();
+      
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    // ===========================================
+    // MOBILE MENU
+    // ===========================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // ===========================================
+    // SCROLL ANIMATIONS
+    // ===========================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          // Animate skill bars
+          entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+            setTimeout(() => {
+              bar.style.width = bar.dataset.width;
+            }, 300);
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===========================================
+    // SKILLS TABS
+    // ===========================================
+    document.querySelectorAll('.skill-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetTab = tab.dataset.tab;
+        
+        document.querySelectorAll('.skill-tab').forEach(t => {
+          t.classList.remove('bg-primary', 'text-background', 'glow-blue');
+          t.classList.add('bg-card', 'text-muted');
+        });
+        tab.classList.remove('bg-card', 'text-muted');
+        tab.classList.add('bg-primary', 'text-background', 'glow-blue');
+        
+        document.getElementById('skills-development').classList.toggle('hidden', targetTab !== 'development');
+        document.getElementById('skills-design').classList.toggle('hidden', targetTab !== 'design');
+        
+        // Re-animate skill bars
+        document.querySelectorAll(`#skills-${targetTab} .skill-bar`).forEach(bar => {
+          bar.style.width = '0%';
+          setTimeout(() => {
+            bar.style.width = bar.dataset.width;
+          }, 100);
+        });
+      });
+    });
+
+    // ===========================================
+    // PROJECT FILTERS
+    // ===========================================
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-primary', 'text-background');
+          b.classList.add('bg-card', 'text-muted');
+        });
+        btn.classList.remove('bg-card', 'text-muted');
+        btn.classList.add('bg-primary', 'text-background');
+        
+        document.querySelectorAll('.project-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ===========================================
+    // CONTACT FORM
+    // ===========================================
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      console.log('Form submitted:', Object.fromEntries(formData));
+      alert('Mensagem enviada com sucesso!');
+      e.target.reset();
+    });
+
+    // Initial animation trigger
+    setTimeout(() => {
+      document.querySelectorAll('.fade-in').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) {
+          el.classList.add('visible');
+        }
+      });
+    }, 100);
+  </script>
+</body>
+</html>
